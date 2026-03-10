@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hawroscope | Your Cosmic Dashboard</title>
+  <meta name="description" content="Modern horoscope platform with daily, monthly, yearly forecasts, kundli creator, and Hodor AI astro-chat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <header class="site-header glass reveal">
+    <a class="brand" href="#home">
+      <span class="brand-badge">H</span>
+      <div>
+        <strong>Hawroscope</strong>
+        <p>Cosmic Intelligence for Everyday Life</p>
+      </div>
+    </a>
+    <nav>
+      <a href="#horoscope">Horoscope</a>
+      <a href="#traits">Traits</a>
+      <a href="#xfactor">X-Factor</a>
+      <a href="#kundli">Kundli</a>
+      <a href="#extras">Extras</a>
+    </nav>
+    <button id="themeToggle" class="btn btn-secondary" type="button" aria-label="Toggle dark light mode">Light Mode</button>
+  </header>
+
+  <main id="home">
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">No login. Just cosmic clarity.</p>
+        <h1>Daily to Yearly Horoscopes for <span>All 12 Signs</span></h1>
+        <p>Beautiful, fast, and host-ready astrology platform with AI chatbot <strong>Hodor</strong>, kundli generator, and high-retention interactive modules.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#horoscope">Get Your Reading</a>
+          <a class="btn btn-secondary" href="#chatbot">Ask Hodor</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img id="heroImage" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80" alt="galaxy" />
+        <div class="orbit"></div>
+      </div>
+    </section>
+
+    <section id="horoscope" class="panel reveal">
+      <div class="panel-head">
+        <h2>Horoscope Hub</h2>
+        <p>Switch between daily, monthly, and current year guidance instantly.</p>
+      </div>
+      <div class="controls">
+        <label for="signSelect">Select your sign</label>
+        <select id="signSelect"></select>
+        <div class="tabs">
+          <button class="tab active" data-period="daily">Daily</button>
+          <button class="tab" data-period="monthly">Monthly</button>
+          <button class="tab" data-period="yearly">Current Year</button>
+        </div>
+        <div class="hub-actions">
+          <button id="downloadPdfBtn" class="btn btn-secondary" type="button">Download Detailed PDF</button>
+        </div>
+      </div>
+      <article class="reading-card glass" id="readingCard">
+        <div class="reading-meta">
+          <h3 id="readingTitle">Aries Daily Outlook</h3>
+          <p id="readingDate"></p>
+        </div>
+        <p id="readingText"></p>
+        <p id="readingWordCount" class="word-count"></p>
+        <div class="reading-grid">
+          <div><span>Mood</span><strong id="mood"></strong></div>
+          <div><span>Lucky Number</span><strong id="luckyNumber"></strong></div>
+          <div><span>Power Color</span><strong id="powerColor"></strong></div>
+          <div><span>Compatibility</span><strong id="compatibility"></strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="traits" class="panel reveal">
+      <div class="panel-head">
+        <h2>Zodiac Traits Atlas</h2>
+        <p>Explore strengths, shadow patterns, and core cosmic identifiers.</p>
+      </div>
+      <div id="zodiacGrid" class="zodiac-grid"></div>
+    </section>
+
+    <section id="xfactor" class="panel reveal">
+      <div class="panel-head">
+        <h2>Today’s X-Factor Activity</h2>
+        <p>One intentional action to boost your day and align energy.</p>
+      </div>
+      <div class="xfactor glass">
+        <div>
+          <h3 id="activityTitle">Your cosmic mission</h3>
+          <p id="activityText"></p>
+        </div>
+        <img id="activityImage" alt="activity" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" />
+      </div>
+    </section>
+
+    <section id="kundli" class="panel reveal">
+      <div class="panel-head">
+        <h2>Create Kundli</h2>
+        <p>Enter birth details to generate a quick astrological profile.</p>
+      </div>
+      <div class="kundli-wrap">
+        <form id="kundliForm" class="glass">
+          <div class="form-grid">
+            <label>Full Name<input name="name" required /></label>
+            <label>Date of Birth<input name="dob" type="date" required /></label>
+            <label>Time of Birth<input name="tob" type="time" required /></label>
+            <label>Place of Birth<input name="pob" required /></label>
+            <label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+            <label>Email (optional)<input name="email" type="email" placeholder="for report delivery" /></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Generate Kundli Snapshot</button>
+        </form>
+        <article id="kundliResult" class="glass result-card">
+          <h3>Your Kundli Preview</h3>
+          <p>Submit your details to see your Lagna, elemental balance, and life-theme insights.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="extras" class="panel reveal">
+      <div class="panel-head">
+        <h2>Bonus Growth Features</h2>
+        <p>Professional add-ons designed for engagement and monetization readiness.</p>
+      </div>
+      <div class="extras-grid">
+        <article class="glass extra-card video-card">
+          <h3>Cosmic Video Animation</h3>
+          <div class="video-wrap">
+            <video id="cosmicVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80">
+              <source src="https://cdn.pixabay.com/video/2022/10/24/136024-763906166_large.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p>Immersive hero-style motion to keep the website premium and modern.</p>
+        </article>
+
+        <article class="glass extra-card">
+          <h3>Compatibility Checker</h3>
+          <div class="compact-row">
+            <select id="signA"></select>
+            <select id="signB"></select>
+            <button class="btn btn-secondary" id="checkMatch">Check</button>
+          </div>
+          <p id="matchResult">Pick two signs to reveal chemistry score.</p>
+        </article>
+
+        <article class="glass extra-card">
+          <h3>Moon Energy Meter</h3>
+          <div class="meter"><span id="moonMeter"></span></div>
+          <p id="moonText"></p>
+        </article>
+
+        <article class="glass extra-card game-card">
+          <h3>Play: Lucky Star Game</h3>
+          <p>Pick a number from 1 to 12. Match today’s hidden star in 3 tries.</p>
+          <div class="compact-row">
+            <input id="guessInput" type="number" min="1" max="12" placeholder="1-12" />
+            <button class="btn btn-secondary" id="guessBtn">Guess</button>
+            <button class="btn btn-secondary" id="resetGameBtn">Reset</button>
+          </div>
+          <p id="gameResult">You have 3 attempts.</p>
+        </article>
+
+        <article class="glass extra-card ad-slot">
+          <h3>Sponsored Cosmic Picks</h3>
+          <p>Perfect space for ad network widgets, affiliate offers, or premium astrology products.</p>
+          <button class="btn btn-secondary">Ad Slot Ready</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section id="chatbot" class="chatbot glass reveal">
+    <div class="chat-head">
+      <div>
+        <h3>Hodor</h3>
+        <p>Smart Astro Assistant</p>
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">I am Hodor. Ask me about love, career, money, health, timing, or your sign journey.</div>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" placeholder="Ask Hodor anything cosmic..." required />
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </section>
+
+  <footer class="reveal">
+    <p>© <span id="year"></span> Hawroscope. Built for modern astrology audiences.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+

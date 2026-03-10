@@ -1,0 +1,19 @@
+{
+  "name": "hawroscope",
+  "version": "1.0.0",
+  "description": "Modern, image-rich horoscope website with: - Daily, monthly, and yearly horoscope views for all 12 signs - Smart chatbot assistant: **Hodor** - Kundli snapshot generator form - Trait tiles (best traits, toxic traits, favorite numbers/colors) - Today activity X-Factor section - Extra engagement modules (compatibility and moon energy) - Ad-ready sponsored slot for monetization setup",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
